@@ -21,20 +21,66 @@ export async function receiveTremorData(req, res) {
         details: validation.errors
       });
     }
-    
-    // Save session
+
+    // 🔹 Get all existing sessions for this patient
+    const existingSessions = await getSessionsBySessionId(session.session_id);
+
+    // 🔹 Get today's date (YYYY-MM-DD)
+    const today = new Date().toISOString().split('T')[0];
+
+    // 🔹 Extract unique days already recorded
+    const uniqueDays = new Set(existingSessions.map(s => s.session_day));
+
+    // ==============================
+    // RULE 1: MAX 2 DAYS ONLY
+    // ==============================
+    if (uniqueDays.size >= 2 && !uniqueDays.has(session.session_day)) {
+      return res.status(400).json({
+        error: 'Two-day recording limit reached. Report can now be generated.'
+      });
+    }
+
+    // ==============================
+    // RULE 2: PREVENT SAME-DAY DUPLICATE (3 phases per day max)
+    // ==============================
+    const todaySessions = existingSessions.filter(s => {
+      const sessionDate = new Date(s.timestamp).toISOString().split('T')[0];
+      return sessionDate === today;
+    });
+
+    // Check if all 3 phases are already completed today
+    const todayPhases = new Set(todaySessions.map(s => s.phase));
+    if (todayPhases.size >= 3) {
+      return res.status(400).json({
+        error: 'Today\'s session (3 phases) already completed. Please return tomorrow.'
+      });
+    }
+
+    // Check if this specific phase is already recorded today
+    const existingPhaseToday = todaySessions.find(s => s.phase === session.phase);
+    if (existingPhaseToday) {
+      return res.status(400).json({
+        error: `Phase ${session.phase} already recorded today. Please continue to next phase.`
+      });
+    }
+
+    // ==============================
+    // SAVE SESSION
+    // ==============================
     await saveTremorSession(session.toJSON());
-    
-    // Get all sessions for this session_id to perform classification
+
+    // 🔹 Fetch updated sessions
     const allSessions = await getSessionsBySessionId(session.session_id);
+
     const classification = classifyTremor(allSessions);
-    
+
     res.status(201).json({
       message: 'Tremor data received and stored',
       session_id: session.session_id,
       classification: classification,
       total_sessions: allSessions.length
     });
+
   } catch (error) {
     console.error('Error receiving tremor data:', error);
     res.status(500).json({

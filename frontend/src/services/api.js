@@ -48,4 +48,18 @@ export const reportAPI = {
     api.get(`/report/${sessionId}`, { responseType: 'blob' })
 };
 
+/**
+ * Patient API
+ */
+export const patientAPI = {
+  // Save or update patient information
+  savePatient: (data) => api.post('/patient', data),
+  
+  // Get patient by session ID
+  getPatient: (sessionId) => api.get(`/patient/${sessionId}`),
+  
+  // Get all patients
+  getAllPatients: () => api.get('/patient')
+};
+
 export default api;

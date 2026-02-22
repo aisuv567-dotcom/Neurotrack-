@@ -4,6 +4,7 @@ import dotenv from 'dotenv';
 import tremorRoutes from './routes/tremorRoutes.js';
 import questionnaireRoutes from './routes/questionnaireRoutes.js';
 import reportRoutes from './routes/reportRoutes.js';
+import patientRoutes from './routes/patientRoutes.js';
 import { initializeStorage } from './services/dataStorage.js';
 
 dotenv.config();
@@ -29,6 +30,7 @@ app.get('/health', (req, res) => {
 app.use('/api/tremor', tremorRoutes);
 app.use('/api/questionnaire', questionnaireRoutes);
 app.use('/api/report', reportRoutes);
+app.use('/api/patient', patientRoutes);
 
 // Error handling middleware
 app.use((err, req, res, next) => {

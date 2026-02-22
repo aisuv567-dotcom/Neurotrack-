@@ -28,5 +28,725 @@
     "power_spectral_density": 426.8268467,
     "session_day": 1,
     "sampling_duration_sec": 30
+  },
+  {
+    "session_id": "73994556-0d9b-4dbb-9b8a-df7f4f624e8f",
+    "timestamp": "2026-01-16T12:52:18.302Z",
+    "phase": "rest",
+    "dominant_frequency_hz": 1.73212584,
+    "peak_amplitude": 9.811264642,
+    "power_spectral_density": 2252.665446,
+    "session_day": 1,
+    "sampling_duration_sec": 30
+  },
+  {
+    "session_id": "c3c41e51-6bc9-4b2a-a986-ce854f3233f7",
+    "timestamp": "2026-01-16T13:05:48.946Z",
+    "phase": "rest",
+    "dominant_frequency_hz": 1.745739931,
+    "peak_amplitude": 9.828256667,
+    "power_spectral_density": 11.85537552,
+    "session_day": 1,
+    "sampling_duration_sec": 30
+  },
+  {
+    "session_id": "c3c41e51-6bc9-4b2a-a986-ce854f3233f7",
+    "timestamp": "2026-01-16T13:06:30.901Z",
+    "phase": "postural",
+    "dominant_frequency_hz": 1.580850366,
+    "peak_amplitude": 9.791907397,
+    "power_spectral_density": 9784.857432,
+    "session_day": 1,
+    "sampling_duration_sec": 30
+  },
+  {
+    "session_id": "c3c41e51-6bc9-4b2a-a986-ce854f3233f7",
+    "timestamp": "2026-01-16T13:07:10.450Z",
+    "phase": "action",
+    "dominant_frequency_hz": 1.744800214,
+    "peak_amplitude": 10.01469359,
+    "power_spectral_density": 5.988480352,
+    "session_day": 1,
+    "sampling_duration_sec": 30
+  },
+  {
+    "session_id": "a814c828-648a-4f29-b31f-497127425b25",
+    "timestamp": "2026-01-16T13:29:09.123Z",
+    "phase": "rest",
+    "dominant_frequency_hz": 1.744558579,
+    "peak_amplitude": 10.06742945,
+    "power_spectral_density": 3.451546141,
+    "session_day": 1,
+    "sampling_duration_sec": 30
+  },
+  {
+    "session_id": "fb95b217-21af-4c50-9592-015106855a3f",
+    "timestamp": "2026-01-16T13:36:54.886Z",
+    "phase": "rest",
+    "dominant_frequency_hz": 1.743861414,
+    "peak_amplitude": 10.07465233,
+    "power_spectral_density": 7.010187081,
+    "session_day": 1,
+    "sampling_duration_sec": 30
+  },
+  {
+    "session_id": "ec51e42c-c3dc-4708-87e0-f82d40e60312",
+    "timestamp": "2026-02-19T06:54:35.328Z",
+    "phase": "rest",
+    "dominant_frequency_hz": 25.43741562,
+    "peak_amplitude": 0.013929886,
+    "power_spectral_density": 5.181367049,
+    "session_day": 1,
+    "sampling_duration_sec": 30
+  },
+  {
+    "session_id": "ec51e42c-c3dc-4708-87e0-f82d40e60312",
+    "timestamp": "2026-02-19T06:54:55.978Z",
+    "phase": "postural",
+    "dominant_frequency_hz": 24.21313554,
+    "peak_amplitude": 0.010810879,
+    "power_spectral_density": 3.741162895,
+    "session_day": 1,
+    "sampling_duration_sec": 30
+  },
+  {
+    "session_id": "ec51e42c-c3dc-4708-87e0-f82d40e60312",
+    "timestamp": "2026-02-19T06:55:15.446Z",
+    "phase": "action",
+    "dominant_frequency_hz": 48.39749571,
+    "peak_amplitude": 0.009312247,
+    "power_spectral_density": 3.535441568,
+    "session_day": 1,
+    "sampling_duration_sec": 30
+  },
+  {
+    "session_id": "c17ed712-af0f-4695-b01e-d2aa4357842a",
+    "timestamp": "2026-02-19T07:07:25.299Z",
+    "phase": "rest",
+    "dominant_frequency_hz": 46.51612155,
+    "peak_amplitude": 0.008789023,
+    "power_spectral_density": 1.912527373,
+    "session_day": 1,
+    "sampling_duration_sec": 30
+  },
+  {
+    "session_id": "c17ed712-af0f-4695-b01e-d2aa4357842a",
+    "timestamp": "2026-02-19T07:07:44.635Z",
+    "phase": "postural",
+    "dominant_frequency_hz": 39.22512154,
+    "peak_amplitude": 0.031962696,
+    "power_spectral_density": 19.97342921,
+    "session_day": 1,
+    "sampling_duration_sec": 30
+  },
+  {
+    "session_id": "c17ed712-af0f-4695-b01e-d2aa4357842a",
+    "timestamp": "2026-02-19T07:08:03.185Z",
+    "phase": "action",
+    "dominant_frequency_hz": 38.69855737,
+    "peak_amplitude": 0.024018817,
+    "power_spectral_density": 13.64438809,
+    "session_day": 1,
+    "sampling_duration_sec": 30
+  },
+  {
+    "session_id": "c17ed712-af0f-4695-b01e-d2aa4357842a",
+    "timestamp": "2026-02-19T07:17:54.138Z",
+    "phase": "rest",
+    "dominant_frequency_hz": 3.393948338,
+    "peak_amplitude": 0.057116313,
+    "power_spectral_density": 99.08577189,
+    "session_day": 1,
+    "sampling_duration_sec": 30
+  },
+  {
+    "session_id": "c17ed712-af0f-4695-b01e-d2aa4357842a",
+    "timestamp": "2026-02-19T07:18:13.073Z",
+    "phase": "postural",
+    "dominant_frequency_hz": 3.412820485,
+    "peak_amplitude": 0.142953318,
+    "power_spectral_density": 215.7054738,
+    "session_day": 1,
+    "sampling_duration_sec": 30
+  },
+  {
+    "session_id": "271c3ef7-b852-41dc-9ab4-ae948481ef17",
+    "timestamp": "2026-02-19T07:18:32.674Z",
+    "phase": "action",
+    "dominant_frequency_hz": 2.064651995,
+    "peak_amplitude": 0.217264049,
+    "power_spectral_density": 551.6540174,
+    "session_day": 1,
+    "sampling_duration_sec": 30
+  },
+  {
+    "session_id": "dff19f07-d173-4b0b-8115-51920146b187",
+    "timestamp": "2026-02-19T12:12:42.603Z",
+    "phase": "rest",
+    "dominant_frequency_hz": 4.999470209,
+    "peak_amplitude": 0.261295938,
+    "power_spectral_density": 203.2674601,
+    "session_day": 1,
+    "sampling_duration_sec": 30
+  },
+  {
+    "session_id": "dff19f07-d173-4b0b-8115-51920146b187",
+    "timestamp": "2026-02-19T12:13:01.238Z",
+    "phase": "rest",
+    "dominant_frequency_hz": 4.999470209,
+    "peak_amplitude": 0.261295938,
+    "power_spectral_density": 203.2674601,
+    "session_day": 1,
+    "sampling_duration_sec": 30
+  },
+  {
+    "session_id": "dff19f07-d173-4b0b-8115-51920146b187",
+    "timestamp": "2026-02-19T12:13:20.444Z",
+    "phase": "rest",
+    "dominant_frequency_hz": 4.999470209,
+    "peak_amplitude": 0.261295938,
+    "power_spectral_density": 203.2674601,
+    "session_day": 1,
+    "sampling_duration_sec": 30
+  },
+  {
+    "session_id": "dff19f07-d173-4b0b-8115-51920146b187",
+    "timestamp": "2026-02-19T12:13:45.251Z",
+    "phase": "rest",
+    "dominant_frequency_hz": 4.999470209,
+    "peak_amplitude": 0.261295938,
+    "power_spectral_density": 203.2674601,
+    "session_day": 1,
+    "sampling_duration_sec": 30
+  },
+  {
+    "session_id": "08fa63cb-3047-427e-847c-4082d7e39d15",
+    "timestamp": "2026-02-19T12:37:02.496Z",
+    "phase": "rest",
+    "dominant_frequency_hz": 7.013762813,
+    "peak_amplitude": 0.075099022,
+    "power_spectral_density": 18.89011458,
+    "session_day": 1,
+    "sampling_duration_sec": 30
+  },
+  {
+    "session_id": "08fa63cb-3047-427e-847c-4082d7e39d15",
+    "timestamp": "2026-02-19T12:37:22.358Z",
+    "phase": "postural",
+    "dominant_frequency_hz": 7.013390106,
+    "peak_amplitude": 0.248664062,
+    "power_spectral_density": 203.8326789,
+    "session_day": 1,
+    "sampling_duration_sec": 30
+  },
+  {
+    "session_id": "08fa63cb-3047-427e-847c-4082d7e39d15",
+    "timestamp": "2026-02-19T12:37:41.695Z",
+    "phase": "action",
+    "dominant_frequency_hz": 7.013684712,
+    "peak_amplitude": 0.24863203,
+    "power_spectral_density": 203.2948384,
+    "session_day": 1,
+    "sampling_duration_sec": 30
+  },
+  {
+    "session_id": "41d4d3d4-df53-4dbc-ac03-0f2a0b64788f",
+    "timestamp": "2026-02-19T13:03:41.095Z",
+    "phase": "rest",
+    "dominant_frequency_hz": 7.013510775,
+    "peak_amplitude": 0.074968659,
+    "power_spectral_density": 18.8921921,
+    "session_day": 1,
+    "sampling_duration_sec": 30
+  },
+  {
+    "session_id": "41d4d3d4-df53-4dbc-ac03-0f2a0b64788f",
+    "timestamp": "2026-02-19T13:04:00.342Z",
+    "phase": "postural",
+    "dominant_frequency_hz": 7.013538467,
+    "peak_amplitude": 0.248758705,
+    "power_spectral_density": 203.9977186,
+    "session_day": 1,
+    "sampling_duration_sec": 30
+  },
+  {
+    "session_id": "cab3cd71-d62e-4e95-8087-328cdc014712",
+    "timestamp": "2026-02-19T13:19:40.621Z",
+    "phase": "rest",
+    "dominant_frequency_hz": 47.57905974,
+    "peak_amplitude": 0.009480246,
+    "power_spectral_density": 1.080831332,
+    "session_day": 1,
+    "sampling_duration_sec": 30
+  },
+  {
+    "session_id": "cab3cd71-d62e-4e95-8087-328cdc014712",
+    "timestamp": "2026-02-19T13:20:00.221Z",
+    "phase": "postural",
+    "dominant_frequency_hz": 47.6059383,
+    "peak_amplitude": 0.011183576,
+    "power_spectral_density": 1.063473914,
+    "session_day": 1,
+    "sampling_duration_sec": 30
+  },
+  {
+    "session_id": "cab3cd71-d62e-4e95-8087-328cdc014712",
+    "timestamp": "2026-02-19T13:20:44.891Z",
+    "phase": "action",
+    "dominant_frequency_hz": 47.61013543,
+    "peak_amplitude": 0.008938169,
+    "power_spectral_density": 2.424903329,
+    "session_day": 1,
+    "sampling_duration_sec": 30
+  },
+  {
+    "session_id": "f01ccd25-5d58-487c-b31b-be4bf31bc4e9",
+    "timestamp": "2026-02-19T13:24:27.056Z",
+    "phase": "rest",
+    "dominant_frequency_hz": 47.61661162,
+    "peak_amplitude": 0.009441201,
+    "power_spectral_density": 1.329305057,
+    "session_day": 1,
+    "sampling_duration_sec": 30
+  },
+  {
+    "session_id": "f01ccd25-5d58-487c-b31b-be4bf31bc4e9",
+    "timestamp": "2026-02-19T13:24:46.874Z",
+    "phase": "postural",
+    "dominant_frequency_hz": 47.61580426,
+    "peak_amplitude": 0.009177336,
+    "power_spectral_density": 1.050244085,
+    "session_day": 1,
+    "sampling_duration_sec": 30
+  },
+  {
+    "session_id": "f01ccd25-5d58-487c-b31b-be4bf31bc4e9",
+    "timestamp": "2026-02-19T13:25:11.417Z",
+    "phase": "action",
+    "dominant_frequency_hz": 47.61021049,
+    "peak_amplitude": 0.010358639,
+    "power_spectral_density": 1.09853083,
+    "session_day": 1,
+    "sampling_duration_sec": 30
+  },
+  {
+    "session_id": "8bab03e1-ff4d-4402-b44e-b0d2b654df88",
+    "timestamp": "2026-02-21T09:52:30.738Z",
+    "phase": "rest",
+    "dominant_frequency_hz": 7,
+    "peak_amplitude": 0.001539433,
+    "power_spectral_density": 0.108433183,
+    "session_day": 1,
+    "sampling_duration_sec": 30
+  },
+  {
+    "session_id": "8bab03e1-ff4d-4402-b44e-b0d2b654df88",
+    "timestamp": "2026-02-21T09:52:49.681Z",
+    "phase": "postural",
+    "dominant_frequency_hz": 3,
+    "peak_amplitude": 0.986061727,
+    "power_spectral_density": 8767.76683,
+    "session_day": 1,
+    "sampling_duration_sec": 30
+  },
+  {
+    "session_id": "8bab03e1-ff4d-4402-b44e-b0d2b654df88",
+    "timestamp": "2026-02-21T09:53:09.119Z",
+    "phase": "action",
+    "dominant_frequency_hz": 7,
+    "peak_amplitude": 0.331823258,
+    "power_spectral_density": 3265.850045,
+    "session_day": 1,
+    "sampling_duration_sec": 30
+  },
+  {
+    "session_id": "8bab03e1-ff4d-4402-b44e-b0d2b654df88",
+    "timestamp": "2026-02-21T09:54:19.636Z",
+    "phase": "rest",
+    "dominant_frequency_hz": 11,
+    "peak_amplitude": 0.001802583,
+    "power_spectral_density": 0.101139025,
+    "session_day": 1,
+    "sampling_duration_sec": 30
+  },
+  {
+    "session_id": "78629b87-95eb-4a5d-82ce-f1830a3897f1",
+    "timestamp": "2026-02-21T09:54:51.057Z",
+    "phase": "postural",
+    "dominant_frequency_hz": 8,
+    "peak_amplitude": 0.002707514,
+    "power_spectral_density": 0.229540405,
+    "session_day": 1,
+    "sampling_duration_sec": 30
+  },
+  {
+    "session_id": "78629b87-95eb-4a5d-82ce-f1830a3897f1",
+    "timestamp": "2026-02-21T09:55:14.401Z",
+    "phase": "action",
+    "dominant_frequency_hz": 6,
+    "peak_amplitude": 0.001585829,
+    "power_spectral_density": 0.099949187,
+    "session_day": 1,
+    "sampling_duration_sec": 30
+  },
+  {
+    "session_id": "e527c86d-6c63-4c8a-b7f6-34633e4757da",
+    "timestamp": "2026-02-21T14:07:18.005Z",
+    "phase": "rest",
+    "dominant_frequency_hz": 12,
+    "peak_amplitude": 0.010930478,
+    "power_spectral_density": 4.841510605,
+    "session_day": 1,
+    "sampling_duration_sec": 30
+  },
+  {
+    "session_id": "88a3fab1-5c46-4ad4-b178-8fb5a6dd04ea",
+    "timestamp": "2026-02-21T14:13:03.284Z",
+    "phase": "rest",
+    "dominant_frequency_hz": 47.01789883,
+    "peak_amplitude": 0.008974476,
+    "power_spectral_density": 0.957402239,
+    "session_day": 1,
+    "sampling_duration_sec": 30
+  },
+  {
+    "session_id": "4573296a-12e2-4e08-bac6-5e8394a53b92",
+    "timestamp": "2026-02-21T14:29:43.512Z",
+    "phase": "rest",
+    "dominant_frequency_hz": 46.72148758,
+    "peak_amplitude": 0.008351416,
+    "power_spectral_density": 0.985984128,
+    "session_day": 1,
+    "sampling_duration_sec": 30
+  },
+  {
+    "session_id": "4573296a-12e2-4e08-bac6-5e8394a53b92",
+    "timestamp": "2026-02-21T14:30:02.516Z",
+    "phase": "postural",
+    "dominant_frequency_hz": 46.66365671,
+    "peak_amplitude": 0.0096825,
+    "power_spectral_density": 1.026770099,
+    "session_day": 1,
+    "sampling_duration_sec": 30
+  },
+  {
+    "session_id": "4573296a-12e2-4e08-bac6-5e8394a53b92",
+    "timestamp": "2026-02-21T14:30:22.515Z",
+    "phase": "action",
+    "dominant_frequency_hz": 46.68711797,
+    "peak_amplitude": 0.006649393,
+    "power_spectral_density": 0.841753204,
+    "session_day": 1,
+    "sampling_duration_sec": 30
+  },
+  {
+    "session_id": "59b149bd-68c5-4159-bb20-78294772873b",
+    "timestamp": "2026-02-21T14:58:29.043Z",
+    "phase": "rest",
+    "dominant_frequency_hz": 12,
+    "peak_amplitude": 0.002862588,
+    "power_spectral_density": 0.308232131,
+    "session_day": 1,
+    "sampling_duration_sec": 30
+  },
+  {
+    "session_id": "238261a1-d397-4e87-bdec-939e3bdae717",
+    "timestamp": "2026-02-21T15:09:25.836Z",
+    "phase": "rest",
+    "dominant_frequency_hz": 8,
+    "peak_amplitude": 0.001469361,
+    "power_spectral_density": 0.076459778,
+    "session_day": 1,
+    "sampling_duration_sec": 30
+  },
+  {
+    "session_id": "238261a1-d397-4e87-bdec-939e3bdae717",
+    "timestamp": "2026-02-21T15:09:44.641Z",
+    "phase": "postural",
+    "dominant_frequency_hz": 3,
+    "peak_amplitude": 0.001561755,
+    "power_spectral_density": 0.147506218,
+    "session_day": 1,
+    "sampling_duration_sec": 30
+  },
+  {
+    "session_id": "238261a1-d397-4e87-bdec-939e3bdae717",
+    "timestamp": "2026-02-21T15:10:03.377Z",
+    "phase": "action",
+    "dominant_frequency_hz": 8,
+    "peak_amplitude": 0.001519279,
+    "power_spectral_density": 0.063122774,
+    "session_day": 1,
+    "sampling_duration_sec": 30
+  },
+  {
+    "session_id": "2cbad1eb-3a06-4a52-9577-12b1f9c62d6b",
+    "timestamp": "2026-02-22T07:29:13.938Z",
+    "phase": "rest",
+    "dominant_frequency_hz": 10,
+    "peak_amplitude": 0.001694011,
+    "power_spectral_density": 0.082088165,
+    "session_day": 1,
+    "sampling_duration_sec": 30
+  },
+  {
+    "session_id": "2cbad1eb-3a06-4a52-9577-12b1f9c62d6b",
+    "timestamp": "2026-02-22T07:29:33.639Z",
+    "phase": "postural",
+    "dominant_frequency_hz": 12,
+    "peak_amplitude": 0.008953235,
+    "power_spectral_density": 4.758688181,
+    "session_day": 1,
+    "sampling_duration_sec": 30
+  },
+  {
+    "session_id": "2cbad1eb-3a06-4a52-9577-12b1f9c62d6b",
+    "timestamp": "2026-02-22T07:29:52.538Z",
+    "phase": "action",
+    "dominant_frequency_hz": 4,
+    "peak_amplitude": 0.001383204,
+    "power_spectral_density": 0.103857861,
+    "session_day": 1,
+    "sampling_duration_sec": 30
+  },
+  {
+    "session_id": "f9c1e5df-5b03-45cd-bb00-63e02f84322f",
+    "timestamp": "2026-02-22T08:55:55.362Z",
+    "phase": "rest",
+    "dominant_frequency_hz": 7,
+    "peak_amplitude": 0.003283696,
+    "power_spectral_density": 0.302346974,
+    "session_day": 1,
+    "sampling_duration_sec": 30
+  },
+  {
+    "session_id": "d4ae84c3-33f3-4471-a5da-ea718bad4b13",
+    "timestamp": "2026-02-22T09:31:29.899Z",
+    "phase": "rest",
+    "dominant_frequency_hz": 11,
+    "peak_amplitude": 0.001714278,
+    "power_spectral_density": 0.134821443,
+    "session_day": 1,
+    "sampling_duration_sec": 30
+  },
+  {
+    "session_id": "14a40c92-b211-4da4-a9c6-17273e5f8d3c",
+    "timestamp": "2026-02-22T10:55:11.817Z",
+    "phase": "rest",
+    "dominant_frequency_hz": 8,
+    "peak_amplitude": 0.010037172,
+    "power_spectral_density": 4.45645336,
+    "session_day": 1,
+    "sampling_duration_sec": 30
+  },
+  {
+    "session_id": "14a40c92-b211-4da4-a9c6-17273e5f8d3c",
+    "timestamp": "2026-02-22T10:55:34.020Z",
+    "phase": "postural",
+    "dominant_frequency_hz": 8,
+    "peak_amplitude": 0.001721801,
+    "power_spectral_density": 0.097347556,
+    "session_day": 1,
+    "sampling_duration_sec": 30
+  },
+  {
+    "session_id": "14a40c92-b211-4da4-a9c6-17273e5f8d3c",
+    "timestamp": "2026-02-22T10:55:54.197Z",
+    "phase": "action",
+    "dominant_frequency_hz": 5,
+    "peak_amplitude": 0.001726384,
+    "power_spectral_density": 0.10134836,
+    "session_day": 1,
+    "sampling_duration_sec": 30
+  },
+  {
+    "session_id": "0d4257e9-cc3b-4650-b3c3-f27eb5ceefae",
+    "timestamp": "2026-02-22T11:19:53.196Z",
+    "phase": "rest",
+    "dominant_frequency_hz": 9,
+    "peak_amplitude": 0.001932794,
+    "power_spectral_density": 0.150667448,
+    "session_day": 1,
+    "sampling_duration_sec": 30
+  },
+  {
+    "session_id": "0d4257e9-cc3b-4650-b3c3-f27eb5ceefae",
+    "timestamp": "2026-02-22T11:20:12.077Z",
+    "phase": "postural",
+    "dominant_frequency_hz": 10,
+    "peak_amplitude": 0.001832494,
+    "power_spectral_density": 0.153554722,
+    "session_day": 1,
+    "sampling_duration_sec": 30
+  },
+  {
+    "session_id": "0d4257e9-cc3b-4650-b3c3-f27eb5ceefae",
+    "timestamp": "2026-02-22T11:20:31.817Z",
+    "phase": "action",
+    "dominant_frequency_hz": 8,
+    "peak_amplitude": 0.001694159,
+    "power_spectral_density": 0.130477854,
+    "session_day": 1,
+    "sampling_duration_sec": 30
+  },
+  {
+    "session_id": "3b3bec00-6800-41e6-9a13-0015fd0139d7",
+    "timestamp": "2026-02-22T11:37:10.097Z",
+    "phase": "rest",
+    "dominant_frequency_hz": 8,
+    "peak_amplitude": 0.001776457,
+    "power_spectral_density": 0.115677689,
+    "session_day": 2,
+    "sampling_duration_sec": 30
+  },
+  {
+    "session_id": "ec6fb3b3-cd46-4612-97a8-37ddbaf978f2",
+    "timestamp": "2026-02-22T11:37:31.471Z",
+    "phase": "postural",
+    "dominant_frequency_hz": 9,
+    "peak_amplitude": 0.00188127,
+    "power_spectral_density": 0.125842484,
+    "session_day": 1,
+    "sampling_duration_sec": 30
+  },
+  {
+    "session_id": "ec6fb3b3-cd46-4612-97a8-37ddbaf978f2",
+    "timestamp": "2026-02-22T11:37:50.633Z",
+    "phase": "action",
+    "dominant_frequency_hz": 10,
+    "peak_amplitude": 0.001945775,
+    "power_spectral_density": 0.097390517,
+    "session_day": 1,
+    "sampling_duration_sec": 30
+  },
+  {
+    "session_id": "c3c41e51-6bc9-4b2a-a986-ce854f3233f7",
+    "timestamp": "2026-02-22T11:43:10.073Z",
+    "phase": "rest",
+    "dominant_frequency_hz": 7,
+    "peak_amplitude": 0.00194382,
+    "power_spectral_density": 0.116882976,
+    "session_day": 2,
+    "sampling_duration_sec": 30
+  },
+  {
+    "session_id": "630423e8-eff0-4290-a812-4ad3dc3babe4",
+    "timestamp": "2026-02-22T11:43:10.074Z",
+    "phase": "rest",
+    "dominant_frequency_hz": 7,
+    "peak_amplitude": 0.00194382,
+    "power_spectral_density": 0.116882976,
+    "session_day": 1,
+    "sampling_duration_sec": 30
+  },
+  {
+    "session_id": "c3c41e51-6bc9-4b2a-a986-ce854f3233f7",
+    "timestamp": "2026-02-22T11:43:29.361Z",
+    "phase": "postural",
+    "dominant_frequency_hz": 7,
+    "peak_amplitude": 0.001516743,
+    "power_spectral_density": 0.106345966,
+    "session_day": 2,
+    "sampling_duration_sec": 30
+  },
+  {
+    "session_id": "630423e8-eff0-4290-a812-4ad3dc3babe4",
+    "timestamp": "2026-02-22T11:43:29.362Z",
+    "phase": "postural",
+    "dominant_frequency_hz": 7,
+    "peak_amplitude": 0.001516743,
+    "power_spectral_density": 0.106345966,
+    "session_day": 1,
+    "sampling_duration_sec": 30
+  },
+  {
+    "session_id": "c3c41e51-6bc9-4b2a-a986-ce854f3233f7",
+    "timestamp": "2026-02-22T11:43:47.609Z",
+    "phase": "action",
+    "dominant_frequency_hz": 6,
+    "peak_amplitude": 0.001765537,
+    "power_spectral_density": 0.148456921,
+    "session_day": 2,
+    "sampling_duration_sec": 30
+  },
+  {
+    "session_id": "aea5c20a-8176-461d-bd66-355f0d80f3c5",
+    "timestamp": "2026-02-22T11:57:09.769Z",
+    "phase": "rest",
+    "dominant_frequency_hz": 5,
+    "peak_amplitude": 0.00258453,
+    "power_spectral_density": 0.36581309,
+    "session_day": 1,
+    "sampling_duration_sec": 30
+  },
+  {
+    "session_id": "ec51e42c-c3dc-4708-87e0-f82d40e60312",
+    "timestamp": "2026-02-22T11:57:09.794Z",
+    "phase": "rest",
+    "dominant_frequency_hz": 5,
+    "peak_amplitude": 0.00258453,
+    "power_spectral_density": 0.36581309,
+    "session_day": 2,
+    "sampling_duration_sec": 30
+  },
+  {
+    "session_id": "aea5c20a-8176-461d-bd66-355f0d80f3c5",
+    "timestamp": "2026-02-22T11:57:39.125Z",
+    "phase": "postural",
+    "dominant_frequency_hz": 7,
+    "peak_amplitude": 0.001728544,
+    "power_spectral_density": 0.166988711,
+    "session_day": 1,
+    "sampling_duration_sec": 30
+  },
+  {
+    "session_id": "ec51e42c-c3dc-4708-87e0-f82d40e60312",
+    "timestamp": "2026-02-22T11:57:39.152Z",
+    "phase": "postural",
+    "dominant_frequency_hz": 7,
+    "peak_amplitude": 0.001728544,
+    "power_spectral_density": 0.166988711,
+    "session_day": 2,
+    "sampling_duration_sec": 30
+  },
+  {
+    "session_id": "3b3bec00-6800-41e6-9a13-0015fd0139d7",
+    "timestamp": "2026-02-22T11:57:39.170Z",
+    "phase": "postural",
+    "dominant_frequency_hz": 7,
+    "peak_amplitude": 0.001728544,
+    "power_spectral_density": 0.166988711,
+    "session_day": 2,
+    "sampling_duration_sec": 30
+  },
+  {
+    "session_id": "aea5c20a-8176-461d-bd66-355f0d80f3c5",
+    "timestamp": "2026-02-22T11:57:58.259Z",
+    "phase": "action",
+    "dominant_frequency_hz": 4,
+    "peak_amplitude": 0.256558473,
+    "power_spectral_density": 2735.048041,
+    "session_day": 1,
+    "sampling_duration_sec": 30
+  },
+  {
+    "session_id": "ec51e42c-c3dc-4708-87e0-f82d40e60312",
+    "timestamp": "2026-02-22T11:57:58.281Z",
+    "phase": "action",
+    "dominant_frequency_hz": 4,
+    "peak_amplitude": 0.256558473,
+    "power_spectral_density": 2735.048041,
+    "session_day": 2,
+    "sampling_duration_sec": 30
+  },
+  {
+    "session_id": "3b3bec00-6800-41e6-9a13-0015fd0139d7",
+    "timestamp": "2026-02-22T11:57:58.298Z",
+    "phase": "action",
+    "dominant_frequency_hz": 4,
+    "peak_amplitude": 0.256558473,
+    "power_spectral_density": 2735.048041,
+    "session_day": 2,
+    "sampling_duration_sec": 30
   }
 ]

@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { tremorAPI } from '../services/api';
+import { tremorAPI, patientAPI } from '../services/api';
 import './GuidedMeasurement.css';
 
 // BLE Service and Characteristic UUIDs
@@ -20,6 +20,17 @@ function GuidedMeasurement() {
   // Session state
   const [sessionId, setSessionId] = useState(null);
   const [sessionDay, setSessionDay] = useState(1);
+  const [sessionIdInput, setSessionIdInput] = useState('');
+  const [isLoadingSession, setIsLoadingSession] = useState(false);
+  const [existingSessions, setExistingSessions] = useState([]);
+  const [day1Completed, setDay1Completed] = useState(false);
+  const [isDayLocked, setIsDayLocked] = useState(false);
+  const [showDay1CompleteMessage, setShowDay1CompleteMessage] = useState(false);
+  
+  // Patient state
+  const [patientName, setPatientName] = useState('');
+  const [showPatientNameInput, setShowPatientNameInput] = useState(false);
+  const [patientNameInput, setPatientNameInput] = useState('');
   
   // BLE state
   const [device, setDevice] = useState(null);
@@ -48,10 +59,72 @@ function GuidedMeasurement() {
   const phaseTimeoutRef = useRef(null);
   const phaseStatusRef = useRef('idle');
 
-  // Generate session ID on component mount
+  // Check for sessionId in URL query params on mount
   useEffect(() => {
-    generateSessionId();
+    const urlParams = new URLSearchParams(window.location.search);
+    const urlSessionId = urlParams.get('sessionId');
+    
+    if (urlSessionId && !sessionId) {
+      setSessionId(urlSessionId);
+      setSessionIdInput(urlSessionId);
+    } else if (!sessionId) {
+      // Generate new session ID if none exists
+      generateSessionId();
+    }
   }, []);
+  
+  // Check session status when sessionId changes
+  useEffect(() => {
+    if (sessionId) {
+      checkSessionStatus();
+      loadPatientName();
+    }
+  }, [sessionId]);
+  
+  // Load patient name for existing session
+  const loadPatientName = async () => {
+    if (!sessionId) return;
+    try {
+      const response = await patientAPI.getPatient(sessionId);
+      if (response.data && response.data.patient_name) {
+        setPatientName(response.data.patient_name);
+      }
+    } catch (err) {
+      // Patient name not set yet, that's okay
+      console.log('No patient name found for this session');
+    }
+  };
+  
+  // Save patient name
+  const savePatientName = async () => {
+    if (!patientNameInput.trim() || !sessionId) {
+      setError('Please enter a patient name');
+      return;
+    }
+    
+    try {
+      await patientAPI.savePatient({
+        session_id: sessionId,
+        patient_name: patientNameInput.trim()
+      });
+      setPatientName(patientNameInput.trim());
+      setShowPatientNameInput(false);
+      setPatientNameInput('');
+    } catch (err) {
+      setError('Failed to save patient name: ' + (err.response?.data?.error || err.message));
+    }
+  };
+
+  // Check session status periodically to detect date changes
+  useEffect(() => {
+    const interval = setInterval(() => {
+      if (sessionId && isDayLocked) {
+        checkSessionStatus();
+      }
+    }, 60000); // Check every minute
+    
+    return () => clearInterval(interval);
+  }, [sessionId, isDayLocked]);
 
   // Cleanup timers on unmount
   useEffect(() => {
@@ -70,6 +143,167 @@ function GuidedMeasurement() {
       return v.toString(16);
     });
     setSessionId(uuid);
+  };
+
+  /**
+   * Check session status and determine if Day 1 is completed or if day is locked
+   */
+  const checkSessionStatus = async () => {
+    if (!sessionId) return;
+    
+    try {
+      const response = await tremorAPI.getSessions(sessionId);
+      const sessions = response.data.sessions || [];
+      setExistingSessions(sessions);
+      
+      if (sessions.length === 0) {
+        // New session, Day 1
+        setSessionDay(1);
+        setDay1Completed(false);
+        setIsDayLocked(false);
+        setShowDay1CompleteMessage(false);
+        return;
+      }
+      
+      // Group sessions by day
+      const uniqueDays = new Set(sessions.map(s => s.session_day));
+      const today = new Date().toISOString().split('T')[0];
+      
+      // Check if Day 1 is completed (3 phases on day 1)
+      const day1Sessions = sessions.filter(s => s.session_day === 1);
+      const day1Phases = new Set(day1Sessions.map(s => s.phase));
+      const day1Complete = day1Phases.size >= 3;
+      
+      // Check if there's a session recorded today
+      const todaySessions = sessions.filter(s => {
+        const sessionDate = new Date(s.timestamp).toISOString().split('T')[0];
+        return sessionDate === today;
+      });
+      
+      // Check if Day 1 was completed today
+      const day1CompletedToday = day1Complete && day1Sessions.some(s => {
+        const sessionDate = new Date(s.timestamp).toISOString().split('T')[0];
+        return sessionDate === today;
+      });
+      
+      // Get the date when Day 1 was completed
+      const day1CompletionDate = day1Complete && day1Sessions.length > 0 
+        ? new Date(Math.max(...day1Sessions.map(s => new Date(s.timestamp)))).toISOString().split('T')[0]
+        : null;
+      
+      // Determine actual session day based on data
+      let actualSessionDay = 1;
+      if (day1Complete && uniqueDays.size === 1) {
+        // Day 1 completed, but Day 2 not started - user should see Day 2 option
+        setDay1Completed(true);
+        actualSessionDay = 2; // For display purposes, show Day 2
+        
+        // Check if Day 1 was completed today (same day)
+        if (day1CompletionDate === today) {
+          // Locked out for today - must wait until tomorrow
+          setIsDayLocked(true);
+          setShowDay1CompleteMessage(true);
+          // But we're still technically on Day 1 until tomorrow
+          actualSessionDay = 1; // Keep showing Day 1 until next day
+        } else {
+          // Day 1 was completed on a previous day - can proceed with Day 2
+          setIsDayLocked(false);
+          setShowDay1CompleteMessage(false);
+          actualSessionDay = 2;
+          // Reset phase index for Day 2 if not already started
+          const day2Sessions = sessions.filter(s => s.session_day === 2);
+          if (day2Sessions.length === 0) {
+            setCurrentPhaseIndex(0);
+          }
+        }
+      } else if (uniqueDays.size >= 2) {
+        // Both days completed
+        setDay1Completed(true);
+        setIsDayLocked(true);
+        setShowDay1CompleteMessage(false);
+        actualSessionDay = 2;
+      } else {
+        // Day 1 in progress
+        setDay1Completed(false);
+        setIsDayLocked(false);
+        setShowDay1CompleteMessage(false);
+        actualSessionDay = 1;
+      }
+      
+      // Only update sessionDay if it's different to avoid unnecessary re-renders
+      if (sessionDay !== actualSessionDay) {
+        setSessionDay(actualSessionDay);
+      }
+      
+      // Update completed phases for the day we're actually working on
+      // If Day 1 is complete and locked, show Day 1 phases
+      // If Day 1 is complete and unlocked, show Day 2 phases (or empty if not started)
+      let phasesToShow = [];
+      if (day1Complete && uniqueDays.size === 1 && day1CompletionDate === today) {
+        // Day 1 completed today - show Day 1 phases
+        phasesToShow = day1Sessions.map(s => s.phase);
+      } else if (day1Complete && uniqueDays.size === 1 && day1CompletionDate !== today) {
+        // Day 1 completed on previous day - show Day 2 phases
+        const day2Sessions = sessions.filter(s => s.session_day === 2);
+        phasesToShow = day2Sessions.map(s => s.phase);
+      } else if (uniqueDays.size >= 2) {
+        // Both days completed - show Day 2 phases
+        const day2Sessions = sessions.filter(s => s.session_day === 2);
+        phasesToShow = day2Sessions.map(s => s.phase);
+      } else {
+        // Day 1 in progress - show Day 1 phases
+        phasesToShow = day1Sessions.map(s => s.phase);
+      }
+      
+      setCompletedPhases(phasesToShow);
+      
+      // Update current phase index based on completed phases
+      if (phasesToShow.length > 0 && phasesToShow.length < 3) {
+        // Find the next phase to record
+        const nextPhaseIndex = PHASES.findIndex(p => !phasesToShow.includes(p.id));
+        if (nextPhaseIndex >= 0 && nextPhaseIndex !== currentPhaseIndex) {
+          setCurrentPhaseIndex(nextPhaseIndex);
+        }
+      }
+      
+    } catch (err) {
+      console.error('Error checking session status:', err);
+      // If session doesn't exist, treat as new
+      setSessionDay(1);
+      setDay1Completed(false);
+      setIsDayLocked(false);
+    }
+  };
+
+  /**
+   * Load existing session by ID
+   */
+  const loadSession = async () => {
+    if (!sessionIdInput.trim()) {
+      setError('Please enter a session ID');
+      return;
+    }
+    
+    setIsLoadingSession(true);
+    setError(null);
+    
+    try {
+      const response = await tremorAPI.getSessions(sessionIdInput.trim());
+      setSessionId(sessionIdInput.trim());
+      await checkSessionStatus();
+    } catch (err) {
+      if (err.response?.status === 404) {
+        // Session doesn't exist, create new one
+        setSessionId(sessionIdInput.trim());
+        setSessionDay(1);
+        setDay1Completed(false);
+        setIsDayLocked(false);
+      } else {
+        setError('Failed to load session: ' + (err.response?.data?.error || err.message));
+      }
+    } finally {
+      setIsLoadingSession(false);
+    }
   };
 
   /**
@@ -221,6 +455,9 @@ function GuidedMeasurement() {
       // Submit to backend
       await submitPhaseData(data);
       
+      // Refresh session status to get updated session_day from backend
+      await checkSessionStatus();
+      
       // Clear timeout if data received
       if (phaseTimeoutRef.current) {
         clearTimeout(phaseTimeoutRef.current);
@@ -233,18 +470,23 @@ function GuidedMeasurement() {
         recordingTimerRef.current = null;
       }
 
-      // Mark phase as completed
+      // Mark phase as completed - use functional update to ensure we get latest state
       setCompletedPhases(prev => {
-        if (!prev.includes(data.phase)) {
-          return [...prev, data.phase];
+        const updated = [...prev];
+        if (!updated.includes(data.phase)) {
+          updated.push(data.phase);
         }
-        return prev;
+        return updated;
       });
+      
       setPhaseStatus('completed');
       setStatusMessage(`${PHASES.find(p => p.id === data.phase)?.label || data.phase} data stored successfully`);
       
+      // Refresh session status to get updated completed phases
+      await checkSessionStatus();
+      
       // Auto-advance to next phase after short delay
-      setTimeout(() => {
+      setTimeout(async () => {
         const receivedPhaseIndex = PHASES.findIndex(p => p.id === data.phase);
         if (receivedPhaseIndex < PHASES.length - 1) {
           // Move to next phase
@@ -255,7 +497,7 @@ function GuidedMeasurement() {
           setStatusMessage('');
           setError(null);
         } else {
-          // All phases completed
+          // All phases for current day completed
           handleAllPhasesComplete();
         }
       }, 2000);
@@ -269,6 +511,7 @@ function GuidedMeasurement() {
 
   /**
    * Submit phase data to backend API
+   * Note: Backend will determine the correct session_day based on dates
    */
   const submitPhaseData = async (phaseData) => {
     const payload = {
@@ -278,7 +521,7 @@ function GuidedMeasurement() {
       dominant_frequency_hz: phaseData.dominant_frequency_hz,
       peak_amplitude: phaseData.peak_amplitude,
       power_spectral_density: phaseData.power_spectral_density,
-      session_day: sessionDay,
+      session_day: sessionDay, // Backend will validate and correct based on dates
       sampling_duration_sec: 30
     };
 
@@ -301,7 +544,20 @@ function GuidedMeasurement() {
       return;
     }
 
+    if (isDayLocked) {
+      setError('Today\'s readings have been completed. Please return tomorrow to continue.');
+      return;
+    }
+
     const currentPhase = PHASES[currentPhaseIndex];
+    
+    // Check if this phase is already completed for current day
+    const currentDaySessions = existingSessions.filter(s => s.session_day === sessionDay);
+    const currentDayPhases = new Set(currentDaySessions.map(s => s.phase));
+    if (currentDayPhases.has(currentPhase.id)) {
+      setError(`Phase ${currentPhase.label} already completed for Day ${sessionDay}. Please continue to next phase.`);
+      return;
+    }
     
     try {
       setError(null);
@@ -312,16 +568,19 @@ function GuidedMeasurement() {
       // Send command to ESP32
       await sendPhaseCommand(currentPhase.id);
 
-      // Start countdown
+      // Start countdown with proper cleanup
+      let countdownValue = 5;
+      setCountdown(countdownValue);
+      
       countdownTimerRef.current = setInterval(() => {
-        setCountdown(prev => {
-          if (prev <= 1) {
-            clearInterval(countdownTimerRef.current);
-            startRecording();
-            return 0;
-          }
-          return prev - 1;
-        });
+        countdownValue -= 1;
+        setCountdown(countdownValue);
+        
+        if (countdownValue <= 0) {
+          clearInterval(countdownTimerRef.current);
+          countdownTimerRef.current = null;
+          startRecording();
+        }
       }, 1000);
 
     } catch (err) {
@@ -340,29 +599,30 @@ function GuidedMeasurement() {
   const startRecording = () => {
     setPhaseStatus('recording');
     setStatusMessage('Recording in progress...');
-    setRecordingTime(30);
+    
+    // Recording timer with proper state management
+    let recordingValue = 30;
+    setRecordingTime(recordingValue);
 
-    // Recording timer
     recordingTimerRef.current = setInterval(() => {
-      setRecordingTime(prev => {
-        if (prev <= 1) {
-          clearInterval(recordingTimerRef.current);
-          recordingTimerRef.current = null;
-          // ESP32 should send data automatically, but set timeout as fallback
-          phaseTimeoutRef.current = setTimeout(() => {
-            if (phaseStatusRef.current === 'recording') {
-              setError('No data received from device. Please try again.');
-              setPhaseStatus('error');
-              if (recordingTimerRef.current) {
-                clearInterval(recordingTimerRef.current);
-                recordingTimerRef.current = null;
-              }
+      recordingValue -= 1;
+      setRecordingTime(recordingValue);
+      
+      if (recordingValue <= 0) {
+        clearInterval(recordingTimerRef.current);
+        recordingTimerRef.current = null;
+        // ESP32 should send data automatically, but set timeout as fallback
+        phaseTimeoutRef.current = setTimeout(() => {
+          if (phaseStatusRef.current === 'recording') {
+            setError('No data received from device. Please try again.');
+            setPhaseStatus('error');
+            if (recordingTimerRef.current) {
+              clearInterval(recordingTimerRef.current);
+              recordingTimerRef.current = null;
             }
-          }, 5000);
-          return 0;
-        }
-        return prev - 1;
-      });
+          }
+        }, 4500);
+      }
     }, 1000);
   };
 
@@ -395,14 +655,76 @@ function GuidedMeasurement() {
   };
 
   /**
+   * Start Day 2 Recording
+   */
+  const startDay2Recording = async () => {
+    // Check if Day 1 is completed
+    if (!day1Completed) {
+      setError('Day 1 must be completed before starting Day 2 recording.');
+      return;
+    }
+
+    // Check if it's the next day
+    const today = new Date().toISOString().split('T')[0];
+    const day1Sessions = existingSessions.filter(s => s.session_day === 1);
+    
+    if (day1Sessions.length === 0) {
+      setError('Day 1 data not found.');
+      return;
+    }
+
+    // Get the date when Day 1 was completed
+    const day1CompletionDate = new Date(Math.max(...day1Sessions.map(s => new Date(s.timestamp)))).toISOString().split('T')[0];
+    
+    if (day1CompletionDate === today) {
+      setError('Day 1 was completed today. Please return tomorrow to start Day 2 recording.');
+      return;
+    }
+
+    // Check if Day 2 is already completed
+    const day2Sessions = existingSessions.filter(s => s.session_day === 2);
+    const day2Phases = new Set(day2Sessions.map(s => s.phase));
+    if (day2Phases.size >= 3) {
+      setError('Day 2 recording is already completed. You can now view the analysis and generate the report.');
+      return;
+    }
+
+    // Start Day 2 recording
+    setSessionDay(2);
+    setCurrentPhaseIndex(0);
+    setPhaseStatus('idle');
+    setCountdown(5);
+    setRecordingTime(30);
+    setStatusMessage('Ready to start Day 2 recording. Connect device and click "Start Measurement" for the first phase.');
+    setError(null);
+    setIsDayLocked(false);
+    setShowDay1CompleteMessage(false);
+    setCompletedPhases([]); // Reset completed phases for Day 2
+    
+    // Refresh session status
+    await checkSessionStatus();
+  };
+
+  /**
    * Handle all phases completion
    */
-  const handleAllPhasesComplete = () => {
-    setStatusMessage('All phases completed! Redirecting to analysis...');
-    setTimeout(() => {
-      disconnectDevice();
-      navigate(`/analysis/${sessionId}`);
-    }, 2000);
+  const handleAllPhasesComplete = async () => {
+    // Check if this was Day 1 completion
+    if (sessionDay === 1) {
+      setStatusMessage('All phases for Day 1 completed!');
+      setShowDay1CompleteMessage(true);
+      setDay1Completed(true);
+      setIsDayLocked(true);
+      // Update session status
+      await checkSessionStatus();
+    } else if (sessionDay === 2) {
+      // Day 2 completed, navigate to analysis
+      setStatusMessage('All phases completed! Redirecting to analysis...');
+      setTimeout(() => {
+        disconnectDevice();
+        navigate(`/analysis/${sessionId}`);
+      }, 2000);
+    }
   };
 
   /**
@@ -420,15 +742,157 @@ function GuidedMeasurement() {
   };
 
   const currentPhase = PHASES[currentPhaseIndex];
-  const canStart = isConnected && phaseStatus === 'idle';
+  const canStart = isConnected && phaseStatus === 'idle' && !isDayLocked;
   const isActive = phaseStatus === 'countdown' || phaseStatus === 'recording';
 
   return (
     <div className="guided-measurement">
       <div className="page-header">
         <h1 className="page-title">Guided Tremor Measurement</h1>
-        <p className="page-subtitle">Session ID: {sessionId}</p>
+        {sessionId ? (
+          <p className="page-subtitle">Session ID: {sessionId} | Day {sessionDay}</p>
+        ) : (
+          <p className="page-subtitle">Enter or create a session</p>
+        )}
       </div>
+
+      {/* Session ID Input/Continuation */}
+      {!sessionId && (
+        <div className="card">
+          <h2>Session Management</h2>
+          <div style={{ display: 'flex', gap: '12px', alignItems: 'flex-end' }}>
+            <div style={{ flex: 1 }}>
+              <label className="form-label">Session ID</label>
+              <input
+                type="text"
+                value={sessionIdInput}
+                onChange={(e) => setSessionIdInput(e.target.value)}
+                placeholder="Enter existing session ID or leave empty for new"
+                className="form-input"
+                style={{ width: '100%' }}
+              />
+            </div>
+            <button
+              onClick={loadSession}
+              className="btn btn-primary"
+              disabled={isLoadingSession}
+            >
+              {isLoadingSession ? 'Loading...' : 'Load Session'}
+            </button>
+            <button
+              onClick={() => {
+                generateSessionId();
+                setSessionIdInput('');
+                setShowPatientNameInput(true);
+              }}
+              className="btn btn-secondary"
+            >
+              New Session
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Patient Name Input */}
+      {sessionId && !patientName && (
+        <div className="card" style={{ backgroundColor: '#fff3cd', border: '2px solid #ffc107' }}>
+          <h2>Patient Information</h2>
+          <p style={{ marginBottom: '16px', color: '#856404' }}>
+            Please enter the patient's name to continue with the measurement.
+          </p>
+          <div style={{ display: 'flex', gap: '12px', alignItems: 'flex-end' }}>
+            <div style={{ flex: 1 }}>
+              <label className="form-label">Patient Name</label>
+              <input
+                type="text"
+                value={patientNameInput}
+                onChange={(e) => setPatientNameInput(e.target.value)}
+                placeholder="Enter patient name"
+                className="form-input"
+                style={{ width: '100%' }}
+                onKeyPress={(e) => {
+                  if (e.key === 'Enter') {
+                    savePatientName();
+                  }
+                }}
+              />
+            </div>
+            <button
+              onClick={savePatientName}
+              className="btn btn-primary"
+              disabled={!patientNameInput.trim()}
+            >
+              Save Patient Name
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Patient Name Display */}
+      {sessionId && patientName && (
+        <div className="card" style={{ backgroundColor: '#d1ecf1', border: '2px solid #0c5460' }}>
+          <h3 style={{ color: '#0c5460', margin: 0 }}>
+            Patient: <strong>{patientName}</strong>
+          </h3>
+          <p style={{ marginTop: '8px', marginBottom: 0, color: '#0c5460', fontSize: '14px' }}>
+            Session ID: {sessionId}
+          </p>
+        </div>
+      )}
+
+      {/* Day 1 Complete Message */}
+      {showDay1CompleteMessage && (
+        <div className="card" style={{ backgroundColor: '#e8f5e9', border: '2px solid #4caf50' }}>
+          <h2 style={{ color: '#2e7d32', textAlign: 'center' }}>✅ Today's readings have been noted. See you tomorrow!</h2>
+          <p style={{ textAlign: 'center', marginTop: '12px' }}>
+            You have completed all 3 phases for Day 1. Please return tomorrow to continue with Day 2.
+          </p>
+          <div style={{ display: 'flex', justifyContent: 'center', marginTop: '16px', gap: '12px' }}>
+            <button
+              onClick={checkSessionStatus}
+              className="btn btn-secondary"
+            >
+              Refresh Status
+            </button>
+            <button
+              onClick={startDay2Recording}
+              className="btn btn-primary"
+              disabled={isDayLocked}
+            >
+              Start Day 2 Recording
+            </button>
+          </div>
+          {isDayLocked && (
+            <p style={{ textAlign: 'center', marginTop: '12px', color: '#f44336', fontWeight: 'bold' }}>
+              ⚠ Day 2 recording is locked. Please return tomorrow to continue.
+            </p>
+          )}
+        </div>
+      )}
+
+      {/* Day 2 Ready Message (when Day 1 completed on previous day) */}
+      {day1Completed && !showDay1CompleteMessage && sessionDay === 2 && completedPhases.length === 0 && phaseStatus === 'idle' && (
+        <div className="card" style={{ backgroundColor: '#e3f2fd', border: '2px solid #2196f3' }}>
+          <h2 style={{ color: '#1976d2', textAlign: 'center' }}>📅 Day 2 Recording Ready</h2>
+          <p style={{ textAlign: 'center', marginTop: '12px' }}>
+            Day 1 has been completed. You can now start Day 2 recording.
+          </p>
+          <div style={{ display: 'flex', justifyContent: 'center', marginTop: '16px' }}>
+            <button
+              onClick={startDay2Recording}
+              className="btn btn-primary"
+              disabled={!isConnected}
+            >
+              Start Day 2 Recording
+            </button>
+          </div>
+          {!isConnected && (
+            <p style={{ textAlign: 'center', marginTop: '12px', color: '#f44336' }}>
+              Please connect to the device first.
+            </p>
+          )}
+        </div>
+      )}
 
       {/* Connection Status */}
       <div className="card">
@@ -479,31 +943,37 @@ function GuidedMeasurement() {
 
       {/* Phase Progress */}
       <div className="card">
-        <h2>Measurement Progress</h2>
+        <h2>Measurement Progress - Day {sessionDay}</h2>
         <div className="phase-progress">
-          {PHASES.map((phase, index) => (
-            <div 
-              key={phase.id} 
-              className={`phase-indicator ${
-                index < currentPhaseIndex ? 'completed' : 
-                index === currentPhaseIndex ? 'active' : 
-                'pending'
-              }`}
-            >
-              <div className="phase-number">{index + 1}</div>
-              <div className="phase-label">{phase.label}</div>
-              {completedPhases.includes(phase.id) && (
-                <div className="phase-check">✓</div>
-              )}
-            </div>
-          ))}
+          {PHASES.map((phase, index) => {
+            const isCompleted = completedPhases.includes(phase.id);
+            const isActive = index === currentPhaseIndex && phaseStatus !== 'idle';
+            const isPast = index < currentPhaseIndex;
+            
+            return (
+              <div 
+                key={phase.id} 
+                className={`phase-indicator ${
+                  isCompleted || isPast ? 'completed' : 
+                  isActive ? 'active' : 
+                  'pending'
+                }`}
+              >
+                <div className="phase-number">{index + 1}</div>
+                <div className="phase-label">{phase.label}</div>
+                {isCompleted && (
+                  <div className="phase-check">✓</div>
+                )}
+              </div>
+            );
+          })}
         </div>
       </div>
 
-      {/* Current Phase Card */}
-      {currentPhase && (
+      {/* Current Phase Card - Show when recording is active or ready */}
+      {currentPhase && sessionDay && (phaseStatus !== 'idle' || (sessionDay === 1) || (sessionDay === 2 && completedPhases.length > 0)) && (
         <div className="card phase-card">
-          <h2>{currentPhase.label}</h2>
+          <h2>{currentPhase.label} - Day {sessionDay}</h2>
           <p className="phase-instructions">{currentPhase.instructions}</p>
 
           {/* Countdown Display */}
@@ -568,14 +1038,42 @@ function GuidedMeasurement() {
       )}
 
       {/* Session Info */}
-      <div className="card">
-        <h3>Session Information</h3>
-        <p><strong>Session ID:</strong> {sessionId}</p>
-        <p><strong>Completed Phases:</strong> {completedPhases.length} / {PHASES.length}</p>
-        {completedPhases.length > 0 && (
-          <p><strong>Completed:</strong> {completedPhases.join(', ')}</p>
-        )}
-      </div>
+      {sessionId && (
+        <div className="card">
+          <h3>Session Information</h3>
+          <p><strong>Session ID:</strong> {sessionId}</p>
+          <p><strong>Current Day:</strong> {sessionDay}</p>
+          {(() => {
+            // Determine which day's phases we're showing
+            const day1Sessions = existingSessions.filter(s => s.session_day === 1);
+            const day1Phases = new Set(day1Sessions.map(s => s.phase));
+            const day1Complete = day1Phases.size >= 3;
+            const today = new Date().toISOString().split('T')[0];
+            const day1CompletionDate = day1Complete && day1Sessions.length > 0
+              ? new Date(Math.max(...day1Sessions.map(s => new Date(s.timestamp)))).toISOString().split('T')[0]
+              : null;
+            
+            // If Day 1 is complete and locked (same day), show Day 1 info
+            // Otherwise show the current day info
+            const displayDay = (day1Complete && day1CompletionDate === today) ? 1 : sessionDay;
+            
+            return (
+              <>
+                <p><strong>Completed Phases (Day {displayDay}):</strong> {completedPhases.length} / {PHASES.length}</p>
+                {completedPhases.length > 0 && (
+                  <p><strong>Completed Phases:</strong> {completedPhases.map(p => PHASES.find(ph => ph.id === p)?.label || p).join(', ')}</p>
+                )}
+                {day1Completed && (
+                  <p style={{ color: '#4caf50', fontWeight: 'bold' }}>✓ Day 1 Completed</p>
+                )}
+                {isDayLocked && (
+                  <p style={{ color: '#f44336', fontWeight: 'bold' }}>⚠ Day locked - Please return tomorrow</p>
+                )}
+              </>
+            );
+          })()}
+        </div>
+      )}
     </div>
   );
 }

@@ -6,46 +6,53 @@ import {
   YAxis,
   CartesianGrid,
   Tooltip,
-  Legend,
   ResponsiveContainer
 } from 'recharts';
 
 function FrequencyChart({ sessions }) {
-  // Group by session_day and calculate average frequency per day
-  const dayData = {};
+
+  if (!sessions || sessions.length === 0) {
+    return <p>No data available</p>;
+  }
+
+  // Group sessions by day
+  const groupedByDay = {};
+
   sessions.forEach(session => {
     const day = session.session_day;
-    if (!dayData[day]) {
-      dayData[day] = { frequencies: [], day };
+    if (!groupedByDay[day]) {
+      groupedByDay[day] = [];
     }
-    dayData[day].frequencies.push(session.dominant_frequency_hz);
+    groupedByDay[day].push(session);
   });
 
-  const chartData = Object.values(dayData).map(item => ({
-    day: item.day,
-    frequency: item.frequencies.reduce((a, b) => a + b, 0) / item.frequencies.length
-  })).sort((a, b) => a.day - b.day);
+  // Compute average frequency per day
+  const chartData = Object.keys(groupedByDay).map(day => {
+    const daySessions = groupedByDay[day];
+
+    const avgFrequency =
+      daySessions.reduce((sum, s) => sum + s.dominant_frequency_hz, 0) /
+      daySessions.length;
+
+    return {
+      day: `Day ${day}`,
+      frequency: avgFrequency
+    };
+  });
 
   return (
     <ResponsiveContainer width="100%" height={300}>
       <LineChart data={chartData}>
         <CartesianGrid strokeDasharray="3 3" />
-        <XAxis 
-          dataKey="day" 
-          label={{ value: 'Session Day', position: 'insideBottom', offset: -5 }}
-        />
-        <YAxis 
-          label={{ value: 'Frequency (Hz)', angle: -90, position: 'insideLeft' }}
-        />
+        <XAxis dataKey="day" />
+        <YAxis label={{ value: 'Frequency (Hz)', angle: -90, position: 'insideLeft' }} />
         <Tooltip />
-        <Legend />
-        <Line 
-          type="monotone" 
-          dataKey="frequency" 
-          stroke="#1976d2" 
-          strokeWidth={2}
-          name="Dominant Frequency"
-          dot={{ r: 4 }}
+        <Line
+          type="monotone"
+          dataKey="frequency"
+          stroke="#1976d2"
+          strokeWidth={3}
+          dot={{ r: 5 }}
         />
       </LineChart>
     </ResponsiveContainer>
